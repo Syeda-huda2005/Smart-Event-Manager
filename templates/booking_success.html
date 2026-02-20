@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Booking Successful{% endblock %}
+
+{% block content %}
+<div class="alert alert-success mt-4 text-center">
+  <h2 class="text-success">🎉 Booking Confirmed!</h2>
+  <p>Thank you, {{ booking.customer_name }}. Your booking has been successfully created.</p>
+</div>
+
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <h5 class="card-title">{{ booking.event_package.name }}</h5>
+    <p><strong>Date:</strong> {{ booking.event_date }}</p>
+    <p><strong>Guests:</strong> {{ booking.guest_count }}</p>
+    <p><strong>Email:</strong> {{ booking.email }}</p>
+    <p><strong>Phone:</strong> {{ booking.phone }}</p>
+    <p><strong>Contact Info:</strong> {{ booking.contact_info }}</p>
+    <p><strong>Description:</strong> {{ booking.description }}</p>
+    <p><strong>Payment Status:</strong> {{ booking.payment_status }}</p>
+  </div>
+</div>
+
+<div class="mt-4 d-flex flex-wrap gap-2">
+  <a href="{% url 'dummy_payment' booking.id %}" class="btn btn-primary btn-lg">Proceed to Payment</a>
+  <a href="{% url 'bookings' %}" class="btn btn-secondary">View All Bookings</a>
+  <a href="{% url 'packages' %}" class="btn btn-outline-secondary">Back to Packages</a>
+  <form method="post" action="{% url 'cancel_booking' booking.id %}" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Cancel Booking</button>
+  </form>
+</div>
+{% endblock %}

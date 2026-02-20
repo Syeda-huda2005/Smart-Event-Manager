@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Book Package{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-primary">Booking: {{ package.name }}</h2>
+<p>{{ package.description }}</p>
+<p><strong>Price:</strong> ₹{{ package.price }}</p>
+
+{% if errors %}
+<div class="alert alert-danger">
+  {% for field, msgs in errors.items %}
+    {% for msg in msgs %}
+      <p>{{ msg }}</p>
+    {% endfor %}
+  {% endfor %}
+</div>
+{% endif %}
+
+<form method="post" class="mt-4">
+  {% csrf_token %}
+
+  <div class="mb-3">
+    <label for="customer_name" class="form-label">Name</label>
+    <input type="text" id="customer_name" name="customer_name" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" id="email" name="email" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="phone" class="form-label">Phone</label>
+    <input type="text" id="phone" name="phone" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="event_date" class="form-label">Event Date</label>
+    <input type="date" id="event_date" name="event_date" class="form-control"
+           min="{{ today|date:'Y-m-d' }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="guest_count" class="form-label">Number of Guests</label>
+    <input type="number" id="guest_count" name="guest_count" class="form-control" min="1" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="description" class="form-label">Event Description</label>
+    <textarea id="description" name="description" class="form-control"></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label for="contact_info" class="form-label">Additional Contact Info</label>
+    <input type="text" id="contact_info" name="contact_info" class="form-control">
+  </div>
+
+  <button type="submit" class="btn btn-warning">Confirm & Book</button>
+</form>
+{% endblock %}

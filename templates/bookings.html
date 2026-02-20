@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bookings{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4 text-primary">Bookings</h1>
+
+{% if bookings %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for booking in bookings %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <img src="{% static 'images/package3.jpg' %}" class="card-img-top" alt="Booking {{ booking.id }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ booking.customer_name }}</h5>
+                <p class="card-text"><strong>Package:</strong> {{ booking.event_package.name }}</p>
+                <p class="card-text"><strong>Date:</strong> {{ booking.event_date }}</p>
+                <p class="card-text"><strong>Guests:</strong> {{ booking.guest_count }}</p>
+                <p class="card-text"><strong>Contact:</strong> {{ booking.contact_info }}</p>
+                <a href="{% url 'booking_detail' booking.id %}" class="btn btn-warning">View Details</a>
+                <form method="post" action="{% url 'cancel_booking' booking.id %}" style="display:inline;">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-danger">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-warning">No bookings found.</div>
+{% endif %}
+
+{% endblock %}

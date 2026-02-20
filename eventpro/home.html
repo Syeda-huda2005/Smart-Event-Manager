@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Manager</title>
+</head>
+<body>
+    <h1>Event Bookings</h1>
+
+    {% for booking in bookings %}
+        <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+            <h3>{{ booking.customer_name }}</h3>
+            <p>Category: {{ booking.category.name }}</p>
+            <p>Date: {{ booking.event_date }}</p>
+            <p>{{ booking.description }}</p>
+        </div>
+    {% empty %}
+        <p>No bookings available.</p>
+    {% endfor %}
+
+</body>
+</html>

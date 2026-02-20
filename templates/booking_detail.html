@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Booking Details{% endblock %}
+
+{% block content %}
+<h1 class="mb-4 text-primary">Booking Details</h1>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">{{ booking.customer_name }}</h5>
+        <p><strong>Package:</strong> {{ booking.event_package.name }}</p>
+        <p><strong>Date:</strong> {{ booking.event_date }}</p>
+        <p><strong>Guests:</strong> {{ booking.guest_count }}</p>
+        <p><strong>Email:</strong> {{ booking.email }}</p>
+        <p><strong>Phone:</strong> {{ booking.phone }}</p>
+        <p><strong>Contact Info:</strong> {{ booking.contact_info }}</p>
+        <p><strong>Description:</strong> {{ booking.description }}</p>
+        <p><small><em>Created At: {{ booking.created_at }}</em></small></p>
+    </div>
+</div>
+{% endblock %}

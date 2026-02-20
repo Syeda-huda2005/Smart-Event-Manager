@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Dummy Payment{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mt-4">
+  <div class="card-body text-center">
+    <h2 class="text-primary">💳Payments</h2>
+    <p><strong>Booking:</strong> {{ booking.customer_name }} - {{ booking.event_package.name }}</p>
+    <p><strong>Amount:</strong> ₹{{ booking.event_package.price }}</p>
+    <p><strong>Status:</strong> {{ booking.payment_status }}</p>
+
+    <form method="post" class="mt-4">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-success btn-lg">Simulate Payment Success</button>
+    </form>
+
+    <a href="{% url 'bookings' %}" class="btn btn-secondary mt-3">Back to Bookings</a>
+  </div>
+</div>
+{% endblock %}

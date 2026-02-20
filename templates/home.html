@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EventPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #F8F9FA;
+            color: #2C3E50;
+        }
+
+        .navbar {
+            background-color: #5B2C6F;
+            padding: 15px 40px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #5B2C6F;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .btn {
+            background-color: #D4AF37;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 20px;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #b9972f;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            width: 220px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #5B2C6F;
+            margin: 0;
+        }
+
+        .card p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 60px 20px;
+            flex-wrap: wrap;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            width: 300px;
+            text-align: center;
+        }
+
+        footer {
+            background-color: #5B2C6F;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div><strong>EventPro</strong></div>
+    <div>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'categories' %}">Categories</a>
+        <a href="{% url 'packages' %}">Packages</a>
+        <a href="{% url 'bookings' %}">Bookings</a>
+    </div>
+</div>
+
+<div class="hero">
+    <h1>Crafting Memorable Events</h1>
+    <p>Plan and book your events professionally with elegance.</p>
+    <a href="{% url 'categories' %}" class="btn">Explore Categories</a>
+</div>
+
+<div class="stats">
+    <a href="{% url 'bookings' %}" class="card text-decoration-none">
+        <h2>{{ total_bookings }}</h2>
+        <p>Total Bookings</p>
+    </a>
+
+    <a href="{% url 'packages' %}" class="card text-decoration-none">
+        <h2>{{ total_packages }}</h2>
+        <p>Total Packages</p>
+    </a>
+
+    <a href="{% url 'categories' %}" class="card text-decoration-none">
+        <h2>{{ total_categories }}</h2>
+        <p>Total Categories</p>
+    </a>
+
+    <a href="{% url 'bookings' %}" class="card text-decoration-none">
+        <h2>{{ upcoming_events }}</h2>
+        <p>Upcoming Events</p>
+    </a>
+</div>
+
+<div class="features">
+    <div class="feature-box">
+        <h3>Diverse Event Categories</h3>
+        <p>From weddings to corporate events, we manage everything elegantly.</p>
+    </div>
+
+    <div class="feature-box">
+        <h3>Professional Packages</h3>
+        <p>Carefully curated packages to match every celebration style.</p>
+    </div>
+
+    <div class="feature-box">
+        <h3>Seamless Booking</h3>
+        <p>Simple and quick booking experience with full transparency.</p>
+    </div>
+</div>
+
+<footer>
+    © 2026 EventPro | Designed for Elegant Celebrations
+</footer>
+
+</body>
+</html>
